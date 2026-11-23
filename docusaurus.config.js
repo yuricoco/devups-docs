@@ -35,6 +35,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
+          editUrl: 'https://github.com/yuricoco/devups-docs/tree/main/',
         },
         blog: false,
         theme: {
