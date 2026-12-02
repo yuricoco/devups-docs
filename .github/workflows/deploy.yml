@@ -1,0 +1,59 @@
+name: Deploy docs-site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs-site
+        uses: actions/checkout@v4
+        with:
+          path: docs-site
+
+      # sync:reference et sync:migration lisent ../../backendv4 (tuto_doc/,
+      # UPGRADE-*.md) depuis le repo du framework - checkout a cote de
+      # docs-site pour reproduire la meme disposition qu'en local.
+      # A repointer sur master une fois le chantier v8.0 merge.
+      - name: Checkout backendv4 (source du contenu synchronise)
+        uses: actions/checkout@v4
+        with:
+          repository: yuricoco/devups-package
+          ref: release/v8.0
+          path: backendv4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Install dependencies
+        working-directory: docs-site
+        run: npm ci
+
+      - name: Sync content from backendv4
+        working-directory: docs-site
+        run: npm run sync
+
+      - name: Build
+        working-directory: docs-site
+        run: npm run build
+
+      - name: Install deploy SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DOCS_DEPLOY_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "${{ secrets.DOCS_DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy via rsync
+        run: |
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
+            docs-site/build/ \
+            "${{ secrets.DOCS_DEPLOY_USER }}@${{ secrets.DOCS_DEPLOY_HOST }}:${{ secrets.DOCS_DEPLOY_PATH }}/"
