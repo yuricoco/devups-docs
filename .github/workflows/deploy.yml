@@ -49,11 +49,11 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.DOCS_DEPLOY_SSH_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H "${{ secrets.DOCS_DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+          ssh-keyscan -p "${{ secrets.DOCS_DEPLOY_PORT }}" -H "${{ secrets.DOCS_DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
       - name: Deploy via rsync
         run: |
           rsync -avz --delete \
-            -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=yes" \
+            -e "ssh -i ~/.ssh/id_rsa -p ${{ secrets.DOCS_DEPLOY_PORT }} -o StrictHostKeyChecking=yes" \
             docs-site/build/ \
             "${{ secrets.DOCS_DEPLOY_USER }}@${{ secrets.DOCS_DEPLOY_HOST }}:${{ secrets.DOCS_DEPLOY_PATH }}/"
