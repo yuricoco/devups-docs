@@ -15,11 +15,14 @@ const sourceDir = join(repoRoot, 'tuto_doc', 'source');
 const outRoot = join(__dirname, '..', 'docs', 'reference');
 
 const tomes = [
-  { file: 'tome1.md', dir: '01-tome-1-le-socle-et-le-demarrage', label: 'Tome I — Le socle et le démarrage' },
-  { file: 'tome2.md', dir: '02-tome-2-les-donnees', label: 'Tome II — Les données' },
-  { file: 'tome3.md', dir: '03-tome-3-linterface', label: "Tome III — L'interface" },
-  { file: 'tome4.md', dir: '04-tome-4-les-modules-fournis', label: 'Tome IV — Les modules fournis' },
+  { file: 'tome1.md', dir: '01-tome-1-le-socle-et-le-demarrage', label: 'Le socle et le démarrage' },
+  { file: 'tome2.md', dir: '02-tome-2-les-donnees', label: 'Les données' },
+  { file: 'tome3.md', dir: '03-tome-3-linterface', label: "L'interface" },
+  { file: 'tome4.md', dir: '04-tome-4-les-modules-fournis', label: 'Les modules fournis' },
 ];
+
+// Tomes maintenus a la main (pas generes depuis tuto_doc/) : le sync ne doit
+// jamais les supprimer ni toucher a leur contenu, seulement a ceux ci-dessus.
 
 const admonitionKind = { new: 'tip', warn: 'warning', note: 'note' };
 const admonitionLabel = { new: 'Nouveau', warn: 'Piège', note: 'À retenir' };
@@ -72,8 +75,13 @@ function escapeFrontmatterTitle(title) {
   return title.replace(/"/g, '\\"');
 }
 
-if (existsSync(outRoot)) rmSync(outRoot, { recursive: true, force: true });
+// Ne nettoie que ce que ce script genere lui-meme (les dossiers de `tomes`
+// ci-dessus et index.md) : les tomes ecrits a la main (05-, 06-, ...)
+// vivent dans le meme dossier et doivent survivre a un `npm run sync`.
 mkdirSync(outRoot, { recursive: true });
+for (const tome of tomes) {
+  rmSync(join(outRoot, tome.dir), { recursive: true, force: true });
+}
 
 writeFileSync(
   join(outRoot, '_category_.json'),
@@ -88,7 +96,7 @@ const referenceIndex = [
   '',
   '# Référence officielle',
   '',
-  "La référence complète du framework Devups, organisée en quatre tomes — issue des mêmes sources que les PDF `tuto_doc/`, pour que la version web et la version imprimable ne divergent jamais.",
+  "La référence complète du framework Devups — les quatre premiers tomes sont issus des mêmes sources que les PDF `tuto_doc/`, pour que la version web et la version imprimable ne divergent jamais ; les tomes suivants (ORM/QueryBuilder, FrontController/API) sont des guides techniques maintenus directement ici.",
   '',
 ].join('\n');
 writeFileSync(join(outRoot, 'index.md'), referenceIndex + '\n');

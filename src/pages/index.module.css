@@ -31,11 +31,22 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.6rem;
+  font-size: clamp(2rem, 5vw, 3.6rem);
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: 1.25rem;
   letter-spacing: -0.02em;
+}
+
+.heroLogo {
+  height: clamp(1.8rem, 4.5vw, 3.2rem);
+  width: auto;
+  flex-shrink: 0;
 }
 
 .heroTitle .accent {

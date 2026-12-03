@@ -5,9 +5,9 @@ import styles from './index.module.css';
 
 const strengths = [
   {
-    icon: '🗂️',
-    title: 'Le disque est le modèle',
-    text: "Pas de table de configuration ni de fichier de routes central : un dossier qui porte un *Core.json existe pour le framework, et c'est ce scan qui établit la liste des modules et des entités.",
+    icon: '🧩',
+    title: 'Deux niveaux de modularité',
+    text: "Un projet se découpe en composants — des domaines, comme le noyau d'administration livré par le socle — eux-mêmes découpés en modules, les fonctionnalités concrètes à l'intérieur de chaque composant.",
   },
   {
     icon: '⚙️',
@@ -35,7 +35,7 @@ const concepts = [
   {
     title: 'Tchutte',
     text: "La couche d'exécution maison (Model → QueryBuilder → DBAL) : toute lecture et écriture y passe, jamais par Doctrine.",
-    href: '/reference/tome-2-les-donnees/chapitre-3-les-trois-classes-de-la-couche-dacces',
+    href: '/reference/tome-5-lorm-et-le-querybuilder/chapitre-1-architecture-en-trois-classes',
   },
   {
     title: 'Trois styles d’API',
@@ -48,9 +48,9 @@ const concepts = [
     href: '/reference/tome-3-linterface/chapitre-1-les-annotations-de-route',
   },
   {
-    title: 'Composants & modules',
-    text: "Un projet se découpe en composants (domaines) puis en modules (fonctionnalités) — convention, pas contrainte technique.",
-    href: '/reference/tome-1-le-socle-et-le-demarrage/chapitre-2-anatomie-dun-projet',
+    title: 'Lazyloading',
+    text: "Le moteur de liste paginée et filtrée (?dfilters=on&field:op=valeur) partagé par l'API et le back-office.",
+    href: '/reference/tome-6-frontcontroller-et-api/chapitre-5-lazyloading-datatable',
   },
   {
     title: 'Back-office prêt à l’emploi',
@@ -83,12 +83,11 @@ export default function Home() {
         <div className={styles.heroInner}>
           <span className={styles.heroEyebrow}>Devups 8.0 — PHP 8.3+</span>
           <h1 className={styles.heroTitle}>
-            Le framework PHP où <span className={styles.accent}>le disque est le modèle</span>
+            <img className={styles.heroLogo} src="/img/logo.svg" alt="" />
+            Devups <span className={styles.accent}>Framework</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Un générateur produit, à partir de fichiers JSON de description, l'entité, le
-            formulaire, la liste et les contrôleurs d'un écran d'administration complet — avec
-            un back-office prêt à l'emploi : rôles et droits, journal, CMS, notifications.
+            Un datacore, une ligne de commande et un projet fonctionnel.
           </p>
           <div className={styles.heroButtons}>
             <Link className={styles.btnPrimary} to="/demarrage">
