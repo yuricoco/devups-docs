@@ -1,7 +1,6 @@
 ---
 title: Démarrage
 sidebar_position: 0
-slug: /
 ---
 
 # Devups

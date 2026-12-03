@@ -79,7 +79,7 @@ const config = {
           {
             title: 'Documentation',
             items: [
-              {label: 'Démarrage', to: '/'},
+              {label: 'Démarrage', to: '/demarrage'},
               {label: 'Référence', to: '/reference'},
               {label: 'Migration', to: '/migration/8.0'},
             ],
