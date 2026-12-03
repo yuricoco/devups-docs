@@ -9,7 +9,7 @@ const config = {
 
   future: {},
 
-  url: 'https://docs.devups.dev',
+  url: 'https://devups.spacekola.com',
   baseUrl: '/',
 
   organizationName: 'yuricoco',
@@ -101,8 +101,8 @@ const config = {
           {
             title: 'Pour les IA',
             items: [
-              {label: 'llms.txt', href: 'https://docs.devups.dev/llms.txt'},
-              {label: 'llms-full.txt', href: 'https://docs.devups.dev/llms-full.txt'},
+              {label: 'llms.txt', href: 'https://devups.spacekola.com/llms.txt'},
+              {label: 'llms-full.txt', href: 'https://devups.spacekola.com/llms-full.txt'},
             ],
           },
           {
