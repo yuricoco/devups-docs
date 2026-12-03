@@ -59,6 +59,7 @@ const config = {
         logo: {
           alt: 'Devups',
           src: 'img/logo.svg',
+          srcDark: 'img/logo.svg',
         },
         items: [
           {type: 'docSidebar', sidebarId: 'demarrageSidebar', position: 'left', label: 'Démarrage'},
